@@ -1,0 +1,14 @@
+const assert=require("node:assert/strict");
+const shift=require("./srt");
+const sample=require("node:fs").readFileSync("example.srt","utf8");
+assert.equal(shift(sample,0).count,2);
+assert.ok(shift(sample,500).text.includes("00:00:01,700"));
+assert.ok(shift(sample,-1200).text.includes("00:00:00,000"));
+assert.throws(()=>shift(sample,-1201));
+assert.throws(()=>shift(sample,0.1));
+assert.throws(()=>shift(sample.replace("03,000","01,000"),0));
+assert.equal(shift(sample.replace("03,500","02,500"),0).issues.length,1);
+assert.equal(shift("\uFEFF"+shift(sample,0).text,0).text,shift(sample,0).text);
+assert.ok(shift(sample,3600000).text.includes("01:00:01,200"));
+assert.throws(()=>shift(sample.replace("01,200","61,200"),0));
+console.log("10 checks passed");

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'none'">
+<title>SrtShift • 字幕時間校正</title>
+<style>
+body{background:#eef4f3;color:#153339;font:16px/1.65 system-ui;margin:6vh auto;padding:0 5%;max-width:850px}
+main{background:white;padding:clamp(18px,4vw,40px);border-radius:18px;box-shadow:0 10px 40px #1739390c}
+h1{letter-spacing:-1px;margin:8px 0}small{color:#086961;font-weight:bold;letter-spacing:2px}
+input,button,::file-selector-button{padding:10px;border:1px solid #b7cac9;border-radius:8px;background:white;color:inherit;font:inherit;max-width:100%;box-sizing:border-box}
+button,::file-selector-button{cursor:pointer;background:#d7f4ec;border:0}button:disabled{opacity:.45;cursor:default}
+#save{background:#00685d;color:white;padding:10px 22px}
+pre{background:#122e36;color:#e6f9f7;padding:20px;white-space:pre-wrap;overflow:auto;max-height:32vh;min-height:120px;border-radius:10px;overflow-wrap:anywhere}
+</style>
+<main>
+<small>SRTSHIFT　 /　離線工具</small>
+<h1>字幕時間校正</h1>
+<p>字幕太早出現就填正數，太晚就填負數。1 秒等於 1000 毫秒。</p>
+<input id="file" aria-label="選擇 UTF-8 SRT 字幕檔" type="file" accept=".srt">
+<p><label>偏移量（毫秒） <input id="ms" type="number" value="0" step="1" required></label>
+<button id="early">提前 0.5 秒</button> <button id="late">延後 0.5 秒</button></p>
+<div id="status" role="status">選擇 UTF-8 編碼的 .srt 檔案。檔案只在瀏覽器內處理。</div>
+<pre id="preview">調整後的字幕會顯示在這裡。</pre>
+<button id="save" disabled>下載校正後的 SRT</button>
+</main>
+<script src="srt.js"></script><script src="ui.js"></script>
+</html>
